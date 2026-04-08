@@ -1,0 +1,229 @@
+.properties {
+  padding: 100px 0;
+  background: var(--cream);
+  position: relative;
+}
+
+.props-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  gap: 24px;
+}
+
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.prop-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.prop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border);
+}
+
+.prop-img {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.prop-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.prop-card:hover .prop-img img {
+  transform: scale(1.06);
+}
+
+.prop-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+.prop-body {
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.prop-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.prop-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.prop-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: -0.2px;
+  margin-bottom: 2px;
+}
+
+.prop-count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.prop-desc {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.prop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 12px;
+}
+
+.prop-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-from {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray-light);
+}
+
+.price-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: -0.3px;
+}
+
+.prop-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--charcoal);
+  color: #fff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.prop-cta:hover {
+  background: var(--gold);
+}
+
+/* Banner */
+.props-cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 40px;
+  background: var(--charcoal);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.props-cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.2) 0%, transparent 60%);
+}
+
+.banner-text {
+  position: relative;
+}
+
+.banner-text h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.banner-text p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+.props-cta-banner .btn-primary {
+  position: relative;
+}
+
+/* Anim */
+.prop-anim {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.prop-anim.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .props-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .props-grid { grid-template-columns: 1fr; }
+  .props-cta-banner { flex-direction: column; text-align: center; padding: 28px 24px; }
+}
